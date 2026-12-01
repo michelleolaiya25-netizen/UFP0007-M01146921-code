@@ -1,7 +1,8 @@
 # Lab Equipment Loans - menu and program functions
 from datetime import datetime
-
+from storage import load_items, save_items
 from model import Laptop, ArduinoKit 
+
 def generate_id(prefix, items):
     """Return the next free id for a prefix, e.g. LAP001."""
     highest = 0
@@ -42,13 +43,13 @@ def add_items(items):
 
 def view_items(items):
     """Show every item in the dictionary."""
+    print("Number of items:",len(items))
     if len(items) == 0:
         print("No items available.")
         return
-    print("Current items in the system:")
+    
     for item_id in sorted(items):
         items[item_id].display()
-        print("-" * 20)
 
 def search_item(items):
     """Search by itemID or part of the name and show the matches."""
@@ -97,6 +98,13 @@ def update_item(items):
         return
     print("Item updated successfully.")
 
+def save_equipment(items):
+    """Save all equipment to the CSV file."""
+    if save_items(items):
+        print("Equipment saved successfully.")
+    else:
+        print("Equipment could not be saved.")
+
 def lend_item(items):
     """Ask for an itemID and borrower name, then lend the item."""
     item_id = input("Enter item ID to lend: ").strip().upper()
@@ -104,6 +112,9 @@ def lend_item(items):
         print(f"No item found with ID: {item_id}")
         return
     borrower = input("Enter borrower name: ").strip()
+    if not borrower:
+        print("Borrower name cannot be empty")
+        return
     date_text = input("Enter collected date YYYY-MM-DD (leave blank for today): ").strip()
     
     try:
@@ -130,6 +141,23 @@ def return_item(items):
         return
     print(f"{item_id} has been returned.")
 
+def view_loans(items):
+    """Display all equipment currently on loan."""
+    found = False
+
+    for item in items.values():
+        if item.get_borrower() is not None:
+            found = True
+
+            print(f"ID: {item.get_item_id()}")
+            print(f"Name: {item.get_name()}")
+            print(f"Borrower: {item.get_borrower()}")
+            print(f"Due Date: {item.get_due_date()}")
+            print("-" * 20)
+
+    if not found:
+        print("No equipment is currently on loan.")
+
 def show_overdue(items):
     """Show all items that are overdue."""
     found_overdue = False
@@ -151,33 +179,44 @@ def show_menu():
     print("5. Lend Equipment")
     print("6. Return Equipment")
     print("7. Overdue Equipment")
+    print("8. View Current Loans")
+    print("9. Save Equipment")
     print("0. Exit")
 
 def main():
     """Run the menu until the user chooses to exit."""
-    items = {}
+    items = load_items()
     while True:
         show_menu()
-        choice = input("Choose an option (0-7): ").strip()
+        choice = input("Choose an option (0-9): ").strip()
         if choice == "0":
+            save_items(items)
+            print("Equipment saved.")
             print("Exiting the program.")
             break
         elif choice == "1":
             add_items(items)
+            save_items(items)
         elif choice == "2":
             view_items(items)
         elif choice == "3":
             search_item(items)
         elif choice == "4":
             update_item(items)
+            save_items(items)
         elif choice == "5":
             lend_item(items)
         elif choice == "6":
             return_item(items)
+            save_items(items)
         elif choice == "7":
             show_overdue(items)
+        elif choice == "8":
+            view_loans(items)
+        elif choice == "9":
+            save_equipment(items)
         else:
-            print("Invalid choice. Please enter a number from 0 to 7.")
+            print("Invalid choice. Please enter a number from 0 to 9.")
 
 if __name__ == "__main__":
     try:

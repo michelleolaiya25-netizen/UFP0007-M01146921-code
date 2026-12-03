@@ -1,7 +1,7 @@
 # Lab Equipment Loans - menu and program functions
 from datetime import datetime
-from storage import load_items, save_items
 from model import Laptop, ArduinoKit 
+from storage import load_items, save_items
 
 def generate_id(prefix, items):
     """Return the next free id for a prefix, e.g. LAP001."""
@@ -50,6 +50,7 @@ def view_items(items):
     
     for item_id in sorted(items):
         items[item_id].display()
+        print("-"*20)
 
 def search_item(items):
     """Search by itemID or part of the name and show the matches."""
@@ -144,9 +145,8 @@ def return_item(items):
 def view_loans(items):
     """Display all equipment currently on loan."""
     found = False
-
     for item in items.values():
-        if item.get_borrower() is not None:
+        if item.get_borrower() != "":
             found = True
 
             print(f"ID: {item.get_item_id()}")
@@ -190,8 +190,7 @@ def main():
         show_menu()
         choice = input("Choose an option (0-9): ").strip()
         if choice == "0":
-            save_items(items)
-            print("Equipment saved.")
+            save_equipment(items)
             print("Exiting the program.")
             break
         elif choice == "1":
@@ -206,6 +205,7 @@ def main():
             save_items(items)
         elif choice == "5":
             lend_item(items)
+            save_items(items)
         elif choice == "6":
             return_item(items)
             save_items(items)

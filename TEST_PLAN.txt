@@ -1,0 +1,47 @@
+TEST_PLAN
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+TEST NO | DATA     | TEST            | INPUT                   | EXPECTED                       | ACTUAL                   | PASS/FAIL
+| 1. | Normal   | Add laptop      | Menu 1, choice 1        | "Item added successfully       | Item added successfully  | PASS
+     |          |                 | name Dell XPS 13 RAM 16 | with ID:LAP001"                |                          |
+| 2. | Normal   | Add Arduniokit  | Menu 1, choice 2, name  | "Item added successfully       | Item added successfully  | PASS
+     |          |                 | Uno kit, components     | with ID ARD001"                |                          |
+| 3. | Normal   | Search part of  | Menu 3, dell or LAP001  | Details of LAP001 are shown    | Item does not exist      | FAIL
+     |          | a name or ID    |                         | (serach ignores casing)        |                          |
+| 4. | Normal   | Search part of  | Menu 3, dell or LAP001  | Details of LAP001 are shown    | Dell XPS LAP001          | PASS
+     |          | name or ID      |                         |                                |                          |
+| 5. | Normal   | Lend an item,   | Menu 5, LAP001, borrower| "LAP001 lent to Michelle due   | LAP001 lent to Michelle, | PASS
+     |          | date left blank | Michelle, blank date    | date 8days after the day lent" | due 8days after          |
+| 6. | Invalid  | Empty name      | Menu 5, LAP001, blank,  | Borrower name cannot be empty  | Borrower name cannot be  | PASS
+     |          |                 | blank date              |                                | empty                    |  
+| 7. | Normal   | Return a lent   | Menu 6, LAP001          | "LAP001 has been returned"     | LAP001 was returned      | PASS
+     |          | item            |                         |                                |                          |
+| 8. | Normal   | Data is saved   | Menu 5 lend ARD001 to   | Bothe items are still there,and| ARD001 is already lent to| PASS
+     |          | and loaded      | kate, menu 0 to exit,   | ARD001 is still on loan to kate| kate                     |
+     |          |                 | run the program again   |  due days after collection     |                          |
+| 9. | Boundary | RAM at the upper| Menu 1, choice 1, name  | "Error:RAM must be between 1   | Error:RAM must be betwwen| PASS
+     |          | limit           | laptop, RAM 130         | and 128."                      | 1 and 128                |
+| 10.| Boundary | RAM below the   | Menu 1, choice 1, name  | "Error:RAM must be between 1   | Error:RAM must be between| PASS
+     |          | lower limit     | zero, RAM 0             | and 128."                      | 1 and 128.               |
+| 11.| Boundary | Due today is not| Lend LAP001 with collect| LAP001 is listed with borrower | LAP001, borrower and due | PASS
+     |          | overdue         | date=today minus 8days, | and due date                   | date(not showing overdue)|                     |
+     |          |                 | then menu 7             |                                |                          |
+| 12.| Boundary | One day over is | Return LAP001,lend again| LAP001 is listed borrower and  | LAP001, borrower and over| PASS
+     |          | overdue         | with collect date =today| due date                       |due                       | 
+     |          |                 | minus 8days, then 7     |                                |                          |
+| 13.| Invalid  | RAM is not a    | Menu 1, choice 1, name, | "Error:RAM must be a whole     | Error:RAM must be a whole| PASS
+     |          | number          | RAM abc                 | number."                       | number                   | 
+| 14.| Invalid  | Lend an item    | Lend an item on loan    | "Error:....is already lent to  | Error:...is already lent | PASS  
+     |          | already on loan |                         |  borrower name"                | to borrower              |
+| 15.| Invalid  | Return an item  | Menu 6 with an item in  | "Error:...is not currently lent| Error:...is not currently| PASS 
+     |          | that is not lent| the lab                 | out"                           | lent out                 |
+| 16.| Invalid  | Wrong date format| Menu, valid ID,borrower| "Error: time dat does not match| Error: time dat does not | PASS
+     |          |                 | date 31/12/2026         | format '%Y-%m-%d'"             | match format '%Y-%m-%d   |
+|17. | Invalid  | ItemID does not | Menu 5, ID abC009       | "No item found with ID:abc009" | No item found with ID:abc009| PASS
+     |          | exist           |                         |                                |                          |
+|18. | Invalid  | Menu choice is  |At menu, type abc        | "Invalid choice. Please enter a| Invalid choice. please   | PASS 
+     |          | not valid       |                         | number from 0 to 9".           | enter a number from 0to 9|
+|19. | Invalid  | Arduino component| Menu 1, choice 2, name | "Error" Number of componenets  | Error number of components| PASS
+     |          | below 1         |  components 0           | must be a positive integer".   | must be a positive integer|
+|20. | Normal   | View current    | LAP001 in the lab and   | Only listed ARD001 is listed,  | No equipment is currently | PASS
+     |          | loans shows only| ARD001 lent to john     | with john. LAP001 is not listed| on loan                   |
+     |          | items on loan   | menu 8                  | on loan:"No equipment is on loan"|                         |

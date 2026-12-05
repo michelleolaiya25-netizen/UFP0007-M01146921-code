@@ -1,0 +1,3 @@
+type,item_id,name,extra,borrower,collected_date
+Laptop,LAP001,Dell XPS 13,16,Michelle,2026-12-05
+Laptop,LAP002,Lenvo,16,,
